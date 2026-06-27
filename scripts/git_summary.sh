@@ -9,7 +9,7 @@ if [ ! -d "$REPO_PATH/.git" ]; then
 	exit 1
 fi
 
-# 3.
+# 3. Print
 
 # - current branch name
 BRANCH=$(git branch --show-current)
@@ -26,6 +26,6 @@ CHANGES=$(git status --short | wc -l)
 echo "Uncommited changes: $CHANGES file(s)"
 echo" "
 
-# 4. Print 'Done.'
+# 4. Done
 echo "Done"
 
