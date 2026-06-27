@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-# 1. Print a header line
-echo ' SETUP CHECK '
+# 1. Header line
+echo '------ SETUP CHECK ------'
 echo ' '
 
 
@@ -23,15 +23,16 @@ for TOOL in git python3 pip3 ros2; do
 done
 echo " "
 
-# 4. Check free disk space — print [LOW DISK] if less than 5 GB
+# 4. Disk space check
+echo '--- Disk Space ---'
 FREE_SPACE_KB=$(df / | awk 'NR==2 {print $4}')
 FREE_SPACE_GB=$((FREE_SPACE_KB / 1024 / 1024 ))
 if [ $FREE_SPACE_GB -lt 5 ]; then
-	echo' [LOW_DISK] less than 5GB free '
+	echo' [LOW_DISK] less than 5GB free - clean up your workspace!'
 else
-	echo ' [OK] Disk space is sufficieny '
+	echo ' [OK] Disk space is sufficient.'
 fi
 echo ' '
 
-# 5. Print a footer line
-echo ' CHECK COMPLETE '
+# 5. Footer line
+echo '------ CHECK COMPLETE ------'
